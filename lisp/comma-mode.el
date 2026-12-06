@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; comma-mode.el --- A modal editing minor-mode for Emacs
 
 ;; Copyright (c) 2017 Dan Abad

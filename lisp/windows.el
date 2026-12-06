@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; Some commands to interact with a windows environment.
 ;;; Makes use of ivy.
 

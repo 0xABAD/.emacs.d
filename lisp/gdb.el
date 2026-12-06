@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 
 ;;;; Run this command in GDB to open a new console window to see
 ;;;; stdout:

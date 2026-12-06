@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; drillops.el --- Lisp functions for doing stuff in DrillOps.
 
 (require 'ivy)

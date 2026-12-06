@@ -1,4 +1,4 @@
-
+;; -*- lexical-binding: t; -*-
 (defun cargo-test ()
   (interactive)
   ;; (compile "cargo test -q -- --nocapture"))

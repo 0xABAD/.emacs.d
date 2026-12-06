@@ -1,4 +1,4 @@
-(require 'cl)
+;; -*- lexical-binding: t; -*-
 
 (defun self-format-comment ()
   "Formats a comment to a fill line."
