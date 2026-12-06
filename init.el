@@ -186,6 +186,18 @@ call 'cargo fmt'."
   (setq ef-themes-mixed-fonts t
         ef-themes-variable-pitch-ui t))
 
+(use-package eat
+  :ensure t
+  :commands eat
+  :custom
+  ;; Close the buffer automatically when the shell exits
+  (eat-kill-buffer-on-exit t)
+  ;; Optional: Increase scrollback history (in characters, default is 131072)
+  (eat-term-scrollback-size 500000)
+  :hook
+  ;; Enable running full-screen terminal apps (like htop/vim) inside Eshell
+  (eshell-load . eat-eshell-mode))
+
 ;;
 ;; Programming Language Specifics
 ;;
