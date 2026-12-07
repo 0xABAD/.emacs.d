@@ -40,6 +40,7 @@
 (setq-default tab-width 4)
 (setq backup-directory-alist
       `(("." . ,(concat user-emacs-directory "backups"))))
+(setq dired-listing-switches "-alh")
 
 (dolist (dir '("~/.local/bin"))
   (add-to-list 'exec-path dir))
