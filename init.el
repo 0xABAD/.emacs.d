@@ -241,9 +241,25 @@ call 'cargo fmt'."
   :hook
   ((go-ts-mode . eglot-ensure)
    (go-ts-mode . my/go-eglot-setup)
-   (js-ts-mode . eglot-ensure)
+   (mhtml-ts-mode . eglot-ensure)
+   (html-ts-mode . eglot-ensure)
    (tsx-ts-mode . eglot-ensure)
-   (typescript-ts-mode . eglot-ensure))
+   (typescript-ts-mode . eglot-ensure)
+   (js-mode . eglot-ensure)
+   (js-ts-mode . eglot-ensure))
+  :preface
+  (defun my/go-eglot-setup ()
+    (add-hook 'before-save-hook #'eglot-format-buffer -10 t)
+    (add-hook 'before-save-hook
+              (lambda ()
+                (call-interactively 'eglot-code-action-organize-imports))
+              nil t))
+  (defun my/eglot-filter-tokens ()
+    "Strip noisy semantic tokens in Go, but keep full tokens in other languages."
+    (when (derived-mode-p 'go-mode 'go-ts-mode)
+      (setq-local eglot-semantic-token-types
+                  (seq-difference eglot-semantic-token-types
+                                  '("variable" "parameter" "namespace")))))
   :custom
   (eglot-autoshutdown t)
   (eglot-sync-connect nil)
@@ -260,9 +276,14 @@ call 'cargo fmt'."
   (add-hook 'eglot-managed-mode-hook #'eglot-semantic-tokens-mode)
   (add-hook 'eglot-managed-mode-hook #'my/eglot-filter-tokens)
   ;; Use TypeScript 7's native LSP server for JS/TS modes
+  ;; 1. Add JS/TS FIRST (so it sits below the HTML entry)
   (add-to-list 'eglot-server-programs
                '((js-mode js-ts-mode typescript-mode typescript-ts-mode tsx-ts-mode)
                  . ("tsc" "--lsp" "--stdio")))
+  ;; 2. Add HTML SECOND (so add-to-list puts it AT THE TOP of eglot-server-programs)
+  (add-to-list 'eglot-server-programs
+               '((html-mode html-ts-mode mhtml-mode mhtml-ts-mode)
+                 . ("vscode-html-language-server" "--stdio")))
   ;; Configure gopls settings (inlay hints, staticcheck, etc.)
   (setq-default eglot-workspace-configuration
                 '(:gopls (:usePlaceholders t
@@ -271,20 +292,6 @@ call 'cargo fmt'."
                           :analyses (:S1000 :json-false
                                      :ST1000 :json-false
                                      :ST1003 :json-false)))))
-
-(defun my/go-eglot-setup ()
-  (add-hook 'before-save-hook #'eglot-format-buffer -10 t)
-  (add-hook 'before-save-hook
-            (lambda ()
-              (call-interactively 'eglot-code-action-organize-imports))
-            nil t))
-
-(defun my/eglot-filter-tokens ()
-  "Strip noisy semantic tokens in Go, but keep full tokens in other languages."
-  (when (derived-mode-p 'go-mode 'go-ts-mode)
-    (setq-local eglot-semantic-token-types
-                (seq-difference eglot-semantic-token-types
-                                '("variable" "parameter" "namespace")))))
 
 (use-package go-ts-mode
   :ensure nil
@@ -298,6 +305,10 @@ call 'cargo fmt'."
   :hook (js-ts-mode . eglot-ensure)
   :custom
   (js-indent-level 4))
+
+(use-package html-ts-mode
+  :ensure nil
+  :mode (("\\.html\\'" . html-ts-mode)))
 
 ;; This package makes many commands work on Mac OSX
 ;; emacs variables don't agree with the shell's variables.
