@@ -251,7 +251,7 @@ into Session-recap.md and open it for inspection."
                                                       (nth 5 (file-attributes a))))))
          (campaign-names (mapcar #'file-name-nondirectory sorted-subdirs))
          (cmd-re (concat "ttrpg_io\\.sh[ \t]+"
-                         (regexp-opt '("init_session" "load_session" "save_state" "read_chunk" "find_node" "list_chunks" "log_event"))
+                         (regexp-opt '("list_campaigns" "new_campaign" "init_session" "load_session" "list_chunks" "read_chunk" "find_node" "add_npc" "update_npc" "remove_npc" "log_event" "save_state"))
                          "[ \t]+[\"']?\\([^\"' \n\r]+\\)[\"']?"))
          (turn-re (concat "^## " (regexp-opt '("User" "Agent")) "\\b"))
          detected-campaign
