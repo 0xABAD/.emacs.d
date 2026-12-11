@@ -386,6 +386,7 @@ call 'cargo fmt'."
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+(require 'ttrpg-oracle)
 (require 'hail-hydra)
 
 (when (eq system-type 'windows-nt)
